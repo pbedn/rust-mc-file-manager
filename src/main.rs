@@ -22,11 +22,18 @@ use ratatui::{Terminal, backend::CrosstermBackend};
 
 use crate::{app::App, ui::Layout};
 
+const APP_NAME: &str = "Rust MC File Manager";
+const USAGE: &str = concat!(
+    "Usage: ",
+    env!("CARGO_PKG_NAME"),
+    " [LEFT_DIRECTORY] [RIGHT_DIRECTORY]"
+);
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("rust-commander: {error}");
+            eprintln!("{APP_NAME}: {error}");
             ExitCode::FAILURE
         }
     }
@@ -37,13 +44,13 @@ fn run() -> io::Result<()> {
     if args.len() == 1 {
         if args[0] == "--help" || args[0] == "-h" {
             println!(
-                "Rust Commander {}\n\nUsage: rust-commander [LEFT_DIRECTORY] [RIGHT_DIRECTORY]\n\nA dual-pane terminal file manager. Press F1 for keyboard help.",
+                "{APP_NAME} {}\n\n{USAGE}\n\nA dual-pane terminal file manager. Press F1 for keyboard help.",
                 env!("CARGO_PKG_VERSION")
             );
             return Ok(());
         }
         if args[0] == "--version" || args[0] == "-V" {
-            println!("rust-commander {}", env!("CARGO_PKG_VERSION"));
+            println!("{APP_NAME} {}", env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
     }
@@ -53,14 +60,12 @@ fn run() -> io::Result<()> {
         &args[..]
     };
     if directories.len() > 2 {
-        return Err(io::Error::other(
-            "Usage: rust-commander [LEFT_DIRECTORY] [RIGHT_DIRECTORY]",
-        ));
+        return Err(io::Error::other(USAGE));
     }
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
-        return Err(io::Error::other(
-            "Start Rust Commander in an interactive terminal.",
-        ));
+        return Err(io::Error::other(format!(
+            "Start {APP_NAME} in an interactive terminal."
+        )));
     }
     let current = env::current_dir()?;
     let [left, right] = [0, 1].map(|index| {

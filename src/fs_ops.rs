@@ -133,7 +133,7 @@ fn transfer(
     }
     // Stage under the destination so even a failed recursive copy leaves no published item.
     let staging = tempfile::Builder::new()
-        .prefix(".rust-commander-")
+        .prefix(concat!(".", env!("CARGO_PKG_NAME"), "-"))
         .tempdir_in(real_parent)?;
     let payload = staging.path().join("payload");
     let result = copy_tree(from, &payload, cancelled).and_then(|()| {

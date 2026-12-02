@@ -1,13 +1,13 @@
-# Rust Commander
+# Rust MC File Manager
 
-Rust Commander is a dual-pane terminal file manager inspired by GNU Midnight Commander. It uses familiar function keys and runs as a standalone Windows executable.
+Rust MC File Manager is a dual-pane terminal file manager inspired by GNU Midnight Commander. It uses familiar function keys and runs as a standalone Windows executable.
 
 ## Run
 
-Download `rust-commander-windows-x64.exe` from the Assets section of the latest GitHub release and open it. Both panes start in the working directory unless you supply one or two directories.
+Download `rust-mc-file-manager-windows-x64.exe` from the Assets section of the [latest GitHub release](https://github.com/pbedn/rust-mc-file-manager/releases/latest) and open it. Both panes start in the working directory unless you supply one or two directories.
 
 ```powershell
-& '.\rust-commander-windows-x64.exe' 'C:\Users' 'D:\'
+& '.\rust-mc-file-manager-windows-x64.exe' 'C:\Users' 'D:\'
 ```
 
 | Key | Action |
@@ -34,16 +34,16 @@ Use the stable Rust MSVC toolchain and the MSVC C++ build tools. The release exe
 
 ```powershell
 cargo build --locked --release
-& '.\target\release\rust-commander.exe'
+& '.\target\release\rust-mc-file-manager.exe'
 ```
 
 ## Publish a Windows release
 
-The [Windows workflow](.github/workflows/windows.yml) tests and builds on pushes and pull requests to `main`. Pushing a version tag such as `v0.1.0` also publishes a GitHub release with the standalone Windows x64 executable.
+The [Windows workflow](.github/workflows/windows.yml) tests and builds on pushes and pull requests to `main`. Pushing a version tag such as `v0.1.1` also publishes a GitHub release with the standalone Windows x64 executable.
 
 Push the branch first, then push the tag. To publish a later version, update the version in `Cargo.toml`, refresh `Cargo.lock`, and tag that commit with the matching version.
 
 ```powershell
 git push -u origin main
-git push origin v0.1.0
+git push origin v0.1.1
 ```

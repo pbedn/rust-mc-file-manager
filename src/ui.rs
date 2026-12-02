@@ -177,7 +177,7 @@ fn key_areas(footer: Rect, columns: usize) -> [Rect; 10] {
 pub fn draw(frame: &mut Frame, app: &App, layout: &Layout) {
     frame.render_widget(Block::default().style(color(TEXT, BACKGROUND)), layout.area);
     let title = Span::styled(
-        " RUST COMMANDER ",
+        format!(" {} ", crate::APP_NAME),
         color(BACKGROUND, ACCENT).add_modifier(Modifier::BOLD),
     );
     let hint = Span::styled(

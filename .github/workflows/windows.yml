@@ -1,4 +1,4 @@
-name: Windows build and release
+name: Rust MC File Manager for Windows
 
 on:
   push:
@@ -33,13 +33,13 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Copy-Item -LiteralPath 'target/x86_64-pc-windows-msvc/release/rust-commander.exe' -Destination 'dist/rust-commander-windows-x64.exe'
-          & './dist/rust-commander-windows-x64.exe' --version
+          Copy-Item -LiteralPath 'target/x86_64-pc-windows-msvc/release/rust-mc-file-manager.exe' -Destination 'dist/rust-mc-file-manager-windows-x64.exe'
+          & './dist/rust-mc-file-manager-windows-x64.exe' --version
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: rust-commander-windows-x64
-          path: dist/rust-commander-windows-x64.exe
+          name: rust-mc-file-manager-windows-x64
+          path: dist/rust-mc-file-manager-windows-x64.exe
           if-no-files-found: error
 
   release:
@@ -53,7 +53,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: rust-commander-windows-x64
+          name: rust-mc-file-manager-windows-x64
           path: dist
 
       - name: Publish executable
@@ -63,7 +63,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          name=rust-commander-windows-x64.exe
+          name=rust-mc-file-manager-windows-x64.exe
           asset="dist/$name"
           test -s "$asset"
           if assets=$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name'); then
@@ -73,5 +73,5 @@ jobs:
               gh release upload "$RELEASE_TAG" "$asset"
             fi
           else
-            gh release create "$RELEASE_TAG" "$asset" --verify-tag --generate-notes
+            gh release create "$RELEASE_TAG" "$asset" --title "Rust MC File Manager $RELEASE_TAG" --verify-tag --generate-notes
           fi
