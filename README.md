@@ -30,7 +30,7 @@ Copy and move stop on a destination conflict. Esc cancels a running operation at
 
 ## Build on Windows
 
-Use the stable Rust MSVC toolchain and the MSVC C++ build tools. The release executable can be moved to another folder or computer by itself.
+Use the stable Rust MSVC toolchain, the MSVC C++ build tools, and the Windows SDK. Cargo embeds the [Windows icon](assets/app-icon.ico) in the standalone executable. The [editable icon artwork](assets/app-icon.svg) is included in the repository.
 
 ```powershell
 cargo build --locked --release

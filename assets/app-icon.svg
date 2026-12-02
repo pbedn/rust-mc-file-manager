@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Rust MC File Manager</title>
+  <defs>
+    <linearGradient id="tile" x2="0.9" y2="1">
+      <stop stop-color="#253653"/>
+      <stop offset="1" stop-color="#0b1322"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0.8" y2="1">
+      <stop stop-color="#506b8b"/>
+      <stop offset="1" stop-color="#263952"/>
+    </linearGradient>
+    <linearGradient id="selection" x2="1" y2="1">
+      <stop stop-color="#9bf8dc"/>
+      <stop offset="1" stop-color="#40d5bd"/>
+    </linearGradient>
+  </defs>
+  <rect x="9" y="12" width="238" height="238" rx="54" fill="#060d19" opacity=".34"/>
+  <rect x="8" y="6" width="240" height="240" rx="54" fill="url(#rim)"/>
+  <rect x="11" y="9" width="234" height="234" rx="51" fill="url(#tile)"/>
+
+  <rect x="31" y="51" width="194" height="156" rx="24" fill="#080f1c" opacity=".55"/>
+  <rect x="31" y="45" width="194" height="156" rx="24" fill="#0d1728" stroke="#607da0" stroke-width="4"/>
+  <path d="M56 47h144a23 23 0 0 1 23 23v9H33v-9a23 23 0 0 1 23-23Z" fill="#334968"/>
+  <path d="M34 79h188" stroke="#5b7597" stroke-width="3"/>
+  <circle cx="53" cy="63" r="5" fill="#79e9cf"/>
+  <circle cx="70" cy="63" r="5" fill="#7e98b6"/>
+  <circle cx="87" cy="63" r="5" fill="#7e98b6"/>
+  <path d="M174 63h29" stroke="#7793b3" stroke-width="5" stroke-linecap="round"/>
+
+  <rect x="44" y="91" width="79" height="96" rx="11" fill="#143a44" stroke="#49cdb9" stroke-width="4"/>
+  <rect x="133" y="91" width="79" height="96" rx="11" fill="#1e304a" stroke="#486486" stroke-width="4"/>
+  <path d="M54 105h31" stroke="#79e9cf" stroke-width="5" stroke-linecap="round"/>
+  <path d="M144 105h31" stroke="#acbed6" stroke-width="5" stroke-linecap="round"/>
+  <rect x="50" y="116" width="67" height="25" rx="6" fill="url(#selection)"/>
+  <path d="m60 123 6 5.5-6 5.5m15-5.5h31" fill="none" stroke="#102c37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 153h48m-48 18h35" stroke="#5db6b4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M145 128h53m-53 25h42m-42 18h51" stroke="#809cbe" stroke-width="6" stroke-linecap="round"/>
+</svg>

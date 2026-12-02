@@ -22,7 +22,7 @@ use ratatui::{Terminal, backend::CrosstermBackend};
 
 use crate::{app::App, ui::Layout};
 
-const APP_NAME: &str = "Rust MC File Manager";
+const APP_NAME: &str = env!("APP_DISPLAY_NAME");
 const USAGE: &str = concat!(
     "Usage: ",
     env!("CARGO_PKG_NAME"),
